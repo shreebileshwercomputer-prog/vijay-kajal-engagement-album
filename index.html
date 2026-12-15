@@ -320,6 +320,8 @@ header {
   width: 100%;
   padding: 15px;
   perspective: 1800px;
+  -webkit-perspective: 1800px;
+  perspective-origin: 50% 50%;
 }
 
 .book {
@@ -329,7 +331,8 @@ header {
   min-height: 300px;
   margin: auto;
   transform-style: preserve-3d;
-  filter: drop-shadow(0 20px 25px #54283b35);
+  -webkit-transform-style: preserve-3d;
+  /* Do not apply filter here: filter flattens nested 3D transforms in Safari. */
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
@@ -341,6 +344,9 @@ header {
 .sheet {
   position: relative;
   width: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  overflow: visible;
 }
 .page-underlay {
   position: relative;
@@ -351,6 +357,7 @@ header {
   z-index: 3;
   inset: 0;
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
   transform-origin: left center;
   will-change: transform, filter;
   pointer-events: none;
@@ -400,11 +407,14 @@ header {
 }
 .stage {
   perspective: 2200px;
+  -webkit-perspective: 2200px;
   perspective-origin: 50% 48%;
 }
 .book {
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
   perspective: 2200px;
+  -webkit-perspective: 2200px;
 }
 
 .half {
