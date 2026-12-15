@@ -91,6 +91,188 @@ body {
   margin: 20px;
 }
 
+/* CINEMATIC PHONE ROTATION INTRO */
+
+.intro-scene {
+  position: relative;
+  width: min(680px, 100%);
+  min-height: min(760px, 90vh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 34px 18px 28px;
+  text-align: center;
+  overflow: hidden;
+  border: 1px solid #c99b4b;
+  outline: 1px solid #c99b4b66;
+  outline-offset: 6px;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 50% 35%, #fff 0, #fff8f3 38%, #f5dce5 100%);
+  box-shadow: 0 25px 80px #65324928;
+}
+
+.intro-scene:before,
+.intro-scene:after {
+  content: "✦";
+  position: absolute;
+  color: #c99b4b;
+  font-size: 22px;
+  opacity: .65;
+}
+.intro-scene:before { top: 18px; left: 22px; }
+.intro-scene:after { right: 22px; bottom: 18px; }
+
+.intro-kicker, .intro-small, .intro-bottom {
+  font: 10px Arial, sans-serif;
+  letter-spacing: .28em;
+  color: #a77b39;
+}
+.rotate-instruction {
+  margin-top: 30px;
+  font: 11px Arial, sans-serif;
+  letter-spacing: .16em;
+  line-height: 1.8;
+  color: #79485d;
+  animation: instructionFade 2.7s ease forwards;
+}
+.rotate-instruction small {
+  font-size: 9px;
+  color: #a77b39;
+}
+.rotate-icon {
+  display: block;
+  font: 42px Georgia, serif;
+  color: #c99b4b;
+  animation: rotateArrow 1.4s ease-in-out infinite;
+}
+.phone-wrap {
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  width: 190px;
+  height: 330px;
+  margin-left: -95px;
+  margin-top: -165px;
+  perspective: 1000px;
+  animation: phoneRotate 2.6s cubic-bezier(.2,.75,.25,1) forwards;
+}
+.phone-frame {
+  position: relative;
+  width: 190px;
+  height: 330px;
+  padding: 10px;
+  border: 3px solid #bd9148;
+  border-radius: 29px;
+  background: linear-gradient(145deg,#fff,#ead5dc);
+  box-shadow: 0 18px 42px #54283b38, inset 0 0 0 2px #fff;
+}
+.phone-screen {
+  height: 100%;
+  border-radius: 19px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #f7dfaa;
+  background: radial-gradient(circle at 50% 35%,#9b5b72,#54283b 78%);
+  border: 1px solid #d7b56f;
+}
+.phone-screen-mark { font: 32px Georgia,serif; letter-spacing: .08em; }
+.phone-screen-mark i { color: #f1ce80; }
+.phone-screen-caption { font: 8px Arial,sans-serif; letter-spacing: .3em; }
+.phone-camera {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  left: 50%;
+  width: 42px;
+  height: 5px;
+  margin-left: -21px;
+  border-radius: 8px;
+  background: #8b6b72;
+}
+.phone-button {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: #bd9148;
+}
+.couple-reveal {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 13%;
+  opacity: 0;
+  transform: translateY(18px) scale(.96);
+  animation: revealCouple .9s ease 2.55s forwards;
+}
+.intro-names {
+  margin: 12px 0 5px;
+  font: clamp(43px, 9vw, 76px) Georgia, serif;
+  font-weight: normal;
+  line-height: 1.05;
+  color: #71384f;
+  text-shadow: 0 2px 0 #fff, 0 7px 22px #8a536522;
+}
+.intro-names i { color: #c99b4b; font-weight: normal; }
+.intro-divider {
+  width: 140px;
+  height: 1px;
+  margin: 16px auto 10px;
+  background: linear-gradient(90deg,transparent,#c99b4b,transparent);
+}
+.intro-divider span {
+  position: relative;
+  top: -12px;
+  padding: 0 10px;
+  color: #c99b4b;
+  background: #fff8f3;
+}
+.intro-tagline {
+  margin: 8px 0 20px;
+  font: 13px Georgia,serif;
+  color: #86576c;
+}
+.couple-reveal button {
+  padding: 15px 28px;
+  border: 1px solid #d6b46d;
+  color: #54283b;
+  background: linear-gradient(110deg,#b78337,#f8e3a9,#b78337);
+  letter-spacing: .13em;
+}
+.couple-reveal button span { margin-left: 9px; font-size: 17px; }
+.intro-bottom {
+  position: absolute;
+  bottom: 25px;
+  left: 0;
+  right: 0;
+  font-size: 8px;
+}
+@keyframes phoneRotate {
+  0% { transform: rotateY(-18deg) rotateZ(0deg) scale(.92); opacity: 0; }
+  15% { opacity: 1; }
+  72% { transform: rotateY(12deg) rotateZ(90deg) scale(.78); opacity: 1; }
+  100% { transform: rotateY(0deg) rotateZ(90deg) scale(.72); opacity: 0; }
+}
+@keyframes revealCouple {
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes rotateArrow {
+  0%,100% { transform: rotate(0deg); }
+  50% { transform: rotate(90deg); }
+}
+@keyframes instructionFade {
+  0%,65% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
 /* BUTTONS */
 
 button {
@@ -274,6 +456,21 @@ footer {
   }
 }
 
+@media(max-width:560px) {
+  .intro-scene {
+    min-height: min(700px, 86vh);
+    padding-top: 28px;
+  }
+  .phone-wrap {
+    top: 39%;
+    transform-origin: center;
+  }
+  .couple-reveal {
+    bottom: 12%;
+  }
+  .intro-bottom { bottom: 18px; }
+}
+
 @media(prefers-reduced-motion:reduce) {
   *,*:before,*:after {
     animation-duration: .01ms !important;
@@ -285,25 +482,38 @@ footer {
 
 <body>
 
-<!-- WELCOME -->
+<!-- CINEMATIC WELCOME INTRO -->
 
 <div id="welcome">
-  <div class="welcome-card">
-    <div class="kicker">A Celebration of Love</div>
+  <div class="intro-scene">
+    <div class="intro-kicker">A CELEBRATION OF LOVE</div>
 
-    <div class="names">
-      Vijay <i>&</i><br>Kajal
+    <div class="rotate-instruction">
+      <span class="rotate-icon">↻</span>
+      TURN YOUR PHONE<br>
+      <small>FOR THE BEST EXPERIENCE</small>
     </div>
 
-    <div class="introline">
-      ENGAGEMENT • OUR BEAUTIFUL BEGINNING
+    <div class="phone-wrap" aria-hidden="true">
+      <div class="phone-frame">
+        <div class="phone-camera"></div>
+        <div class="phone-screen">
+          <span class="phone-screen-mark">V <i>&</i> K</span>
+          <span class="phone-screen-caption">OUR STORY</span>
+        </div>
+        <div class="phone-button"></div>
+      </div>
     </div>
 
-    <div class="love">❦</div>
+    <div class="couple-reveal">
+      <div class="intro-small">THE BEGINNING OF FOREVER</div>
+      <h1 class="intro-names">Vijay <i>&</i> Kajal</h1>
+      <div class="intro-divider"><span>✦</span></div>
+      <p class="intro-tagline">Two hearts. One beautiful story.</p>
+      <button id="openAlbum">OPEN TO ALBUM <span>→</span></button>
+    </div>
 
-    <div>Two hearts, one beautiful story</div>
-
-    <button id="openAlbum">OPEN OUR ALBUM</button>
+    <div class="intro-bottom">ENGAGEMENT • 2026</div>
   </div>
 </div>
 
