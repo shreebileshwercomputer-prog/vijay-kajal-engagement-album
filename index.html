@@ -1,57 +1,521 @@
-<!doctype html>
-<html lang="en">
+
+<!DOCTYPE html>
+<html lang="gu">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f6dce5">
 <title>Vijay & Kajal | Engagement Album</title>
+
 <style>
-:root{--wine:#71384f;--gold:#c99b4b;--pale:#fff8f3;--pink:#f5dce5}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--wine);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at top,#fff9f4,#f3dbe4 62%,#e9c4d1);overflow-x:hidden}
-#welcome{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:22px;background:linear-gradient(145deg,#fff8f3,#f1d4df);transition:opacity .9s,visibility .9s}
-#welcomecard{position:relative;width:min(560px,94vw);padding:clamp(36px,8vw,68px) 24px;text-align:center;background:#fffaf5eF;border:1px solid var(--gold);outline:1px solid #c99b4b88;outline-offset:8px;border-radius:18px;box-shadow:0 25px 80px #65324928}
-.kicker{font:11px Arial,sans-serif;letter-spacing:.3em;color:#a77b39;text-transform:uppercase}
-.names{font-size:clamp(48px,11vw,82px);line-height:1.03;margin:24px 0 16px;text-shadow:0 3px 0 white,0 8px 22px #c99b4b55}
-.names i,.brand i{font-weight:400;color:var(--gold)}.introline{font:12px Arial,sans-serif;letter-spacing:.19em;color:#946777}
-.love{font-size:28px;color:var(--gold);margin:20px 0}
-button{border:0;border-radius:999px;padding:13px 23px;background:linear-gradient(110deg,#b78337,#f3d995,#b78337);color:#4c2938;font: bold 11px Arial,sans-serif;letter-spacing:.12em;cursor:pointer;box-shadow:0 8px 22px #81532c30}
-#welcome button{margin-top:18px}.hide{opacity:0;visibility:hidden;pointer-events:none}
-.petal{position:absolute;top:-30px;color:#c88b9f;font-size:22px;animation:drift 8s linear infinite;pointer-events:none}@keyframes drift{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
-header{text-align:center;padding:30px 14px 10px}.brand{font-size:clamp(35px,7vw,58px);margin:8px 0}.subtitle{font:10px Arial,sans-serif;letter-spacing:.27em;color:#9b7549}
-.stage{width:min(1000px,94vw);margin:22px auto 0;perspective:2200px}
-.book{position:relative;width:min(720px,94vw);height:clamp(420px,72vw,700px);margin:auto;transform-style:preserve-3d;filter:drop-shadow(0 24px 25px #54283b35)}
-.book:before{content:"";position:absolute;left:0;right:0;top:0;height:12px;z-index:4;background:linear-gradient(90deg,#95672d,#f7e5b2,#b48136);box-shadow:0 0 13px #6b452a55;border-radius:12px 12px 0 0}
-.sheet{position:absolute;inset:0;display:flex;transform-style:preserve-3d;transform-origin:left center}
-.half{position:relative;width:100%;height:100%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(12px,3vw,30px);background:linear-gradient(135deg,#fffefa,#f9e9e8);border:1px solid #d5b77d;box-shadow:inset 0 0 35px #c99b4b18}
-.half:first-child{border-radius:12px}.half:last-child{border-radius:12px}
-.half:after{content:"";position:absolute;inset:10px;border:1px solid #c99b4b88;pointer-events:none}
-.photo{display:block;width:84%;height:76%;object-fit:cover;background:linear-gradient(135deg,#f2dce4,#fff5e9);border:7px solid #fffaf5;outline:1px solid var(--gold);box-shadow:0 9px 26px #52273b30}
-.caption{margin-top:14px;font-size:clamp(14px,2.2vw,22px);color:#79485d}
-.cover-mark{font-size:clamp(30px,6vw,54px);margin:14px 0;color:var(--gold)}.cover-name{font-size:clamp(28px,5.6vw,54px);margin:15px 0}
-.nav{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;margin:23px 12px}.counter{font:12px Arial,sans-serif;letter-spacing:.08em;min-width:100px;text-align:center;color:#86576c}
-.upload-note{max-width:720px;margin:24px auto;padding:16px;text-align:center;color:#86576c;font:12px/1.7 Arial,sans-serif;background:#fff8f1aa;border:1px solid #d6b77b88;border-radius:14px}
-footer{text-align:center;padding:18px 10px 30px;font:11px Arial,sans-serif;color:#9a6d60}
-@media(max-width:560px){.book{height: min(620px, 125vw)}.half{padding:14px}.half:after{inset:8px}.photo{width:90%;height:74%;border-width:5px}.nav{gap:8px}.nav button{padding:12px 16px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+:root {
+  --wine: #71384f;
+  --gold: #c99b4b;
+  --pink: #f5dce5;
+  --cream: #fffaf5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: var(--wine);
+  background:
+    radial-gradient(ellipse at top, #fff9f4,
+    #f3dbe4 65%, #e9c4d1);
+  overflow-x: hidden;
+}
+
+/* WELCOME SCREEN */
+
+#welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: linear-gradient(145deg,#fff8f3,#f1d4df);
+  transition: opacity .8s, visibility .8s;
+}
+
+#welcome.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-card {
+  width: min(560px,94vw);
+  padding: 55px 24px;
+  text-align: center;
+  background: var(--cream);
+  border: 2px solid var(--gold);
+  outline: 1px solid #c99b4b88;
+  outline-offset: 7px;
+  border-radius: 18px;
+  box-shadow: 0 25px 80px #65324928;
+}
+
+.kicker {
+  font: 11px Arial,sans-serif;
+  letter-spacing: .3em;
+  color: #a77b39;
+  text-transform: uppercase;
+}
+
+.names {
+  font-size: clamp(48px,11vw,82px);
+  line-height: 1.05;
+  margin: 25px 0;
+}
+
+.names i,
+.brand i {
+  color: var(--gold);
+  font-weight: normal;
+}
+
+.introline {
+  font: 12px Arial,sans-serif;
+  letter-spacing: .15em;
+}
+
+.love {
+  font-size: 32px;
+  color: var(--gold);
+  margin: 20px;
+}
+
+/* BUTTONS */
+
+button {
+  border: 0;
+  border-radius: 40px;
+  padding: 14px 25px;
+  background: linear-gradient(110deg,#b78337,#f3d995,#b78337);
+  color: #4c2938;
+  font-weight: bold;
+  letter-spacing: .1em;
+  cursor: pointer;
+  box-shadow: 0 8px 22px #81532c30;
+}
+
+button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+#welcome button {
+  margin-top: 18px;
+}
+
+/* HEADER */
+
+header {
+  text-align: center;
+  padding: 25px 12px 10px;
+}
+
+.brand {
+  font-size: clamp(35px,7vw,58px);
+  margin: 10px 0;
+}
+
+.subtitle {
+  font: 10px Arial,sans-serif;
+  letter-spacing: .25em;
+  color: #9b7549;
+}
+
+/* SINGLE PAGE ALBUM */
+
+.stage {
+  width: 100%;
+  padding: 15px;
+  perspective: 1800px;
+}
+
+.book {
+  position: relative;
+  width: min(850px,94vw);
+  height: auto;
+  min-height: 300px;
+  margin: auto;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 20px 25px #54283b35);
+}
+
+.sheet {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  backface-visibility: hidden;
+}
+
+.half {
+  position: relative;
+  width: 100%;
+  min-height: 300px;
+  padding: 35px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(135deg,#fffefa,#f9e9e8);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  box-shadow: inset 0 0 35px #c99b4b18;
+  overflow: hidden;
+}
+
+.half:after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid #c99b4b88;
+  pointer-events: none;
+}
+
+/* 16:9 PHOTO */
+
+.photo {
+  display: block;
+  width: 94%;
+  max-width: 760px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: linear-gradient(135deg,#f2dce4,#fff5e9);
+  border: 7px solid #fffaf5;
+  outline: 1px solid var(--gold);
+  box-shadow: 0 9px 26px #52273b30;
+}
+
+.caption {
+  margin-top: 20px;
+  font-size: clamp(16px,3vw,24px);
+  color: #79485d;
+}
+
+/* NAVIGATION */
+
+.nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 25px 10px;
+}
+
+.counter {
+  font: 13px Arial,sans-serif;
+  letter-spacing: .1em;
+  min-width: 100px;
+  text-align: center;
+  color: #86576c;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  font: 12px Arial,sans-serif;
+  color: #9a6d60;
+}
+
+/* PETALS */
+
+.petal {
+  position: absolute;
+  top: -30px;
+  color: #c88b9f;
+  font-size: 22px;
+  animation: drift 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes drift {
+  to {
+    transform: translateY(110vh) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:560px) {
+  .book {
+    width: 96vw;
+  }
+
+  .half {
+    padding: 20px 10px;
+    min-height: 260px;
+  }
+
+  .photo {
+    width: 94%;
+    border-width: 5px;
+  }
+
+  .nav {
+    gap: 9px;
+  }
+
+  .nav button {
+    padding: 12px 17px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
 </style>
 </head>
-<body>
-<div id="welcome"><div id="welcomecard"><div class="kicker">A celebration of love</div><div class="names">Vijay <i>&</i><br>Kajal</div><div class="introline">ENGAGEMENT • OUR BEAUTIFUL BEGINNING</div><div class="love">❦</div><div>Two hearts, one beautiful story</div><button id="openAlbum">OPEN OUR ALBUM</button></div></div>
-<header><div class="subtitle">A ROYAL ENGAGEMENT STORY</div><h1 class="brand">Vijay <i>&</i> Kajal</h1><div class="subtitle">EIGHT PAGES • ONE BEAUTIFUL STORY</div></header>
-<main>
-<div class="stage"><div class="book" id="book" aria-label="3D engagement photo album"></div></div>
-<div class="nav"><button id="previous">← PREVIOUS</button><div class="counter" id="counter">PAGE 1 / 8</div><button id="next">NEXT →</button></div>
-<div class="upload-note">Vijay & Kajal — યાદગાર સગાઈની સુંદર ક્ષણો.<br>કોઈ મ્યુઝિક નથી — ફક્ત સુંદર એનિમેશન અને 3D આલ્બમ.</div>
-</main><footer>Made with love for Vijay & Kajal ♡</footer>
-<script>
-const captions=['Our beautiful beginning','A moment to remember','The ring of forever','Together, always','Family blessings','Friends & happiness','Little moments, big memories','Forever starts here'];
-const book=document.getElementById('book'),counter=document.getElementById('counter');let current=0;
-function pageMarkup(n,side){if(n===-1)return '<div class="kicker">WITH LOVE & BLESSINGS</div><div class="cover-mark">❦</div><div class="cover-name">Vijay <i style="color:#c99b4b">&</i> Kajal</div><div class="subtitle">OUR ENGAGEMENT ALBUM</div><div class="cover-mark">✧</div>';return '<img class="photo" src="images/photo-'+(n+1)+'.jpg" alt="Vijay and Kajal engagement photo '+(n+1)+'" onerror="this.style.visibility=\'hidden\'"><div class="caption">'+captions[n]+'</div>'}
-function render(){book.innerHTML='<div class="sheet"><section class="half">'+pageMarkup(current,'right')+'</section></div>';counter.textContent='PAGE '+(current+1)+' / 8';document.getElementById('previous').disabled=current===0;document.getElementById('next').disabled=current===7}
-function turn(dir){let target=current+dir;if(target<0||target>7)return;const sheet=book.querySelector('.sheet');sheet.animate(dir>0?[{transform:'rotateY(0deg)',opacity:1},{transform:'rotateY(-88deg)',opacity:.15},{transform:'rotateY(-180deg)',opacity:0}]:[{transform:'rotateY(0deg)',opacity:1},{transform:'rotateY(88deg)',opacity:.15},{transform:'rotateY(180deg)',opacity:0}],{duration:260,easing:'ease-in'}).finished.then(()=>{current=target;render();const fresh=book.querySelector('.sheet');fresh.animate([{transform:dir>0?'rotateY(75deg)':'rotateY(-75deg)',opacity:.2},{transform:'rotateY(0deg)',opacity:1}],{duration:380,easing:'ease-out'})}).catch(()=>{});}
 
-document.getElementById('previous').addEventListener('click',()=>turn(-1));document.getElementById('next').addEventListener('click',()=>turn(1));document.getElementById('openAlbum').addEventListener('click',()=>document.getElementById('welcome').classList.add('hide'));
-for(let i=0;i<15;i++){const p=document.createElement('span');p.className='petal';p.textContent=i%2?'✿':'❀';p.style.left=(Math.random()*100)+'%';p.style.animationDelay=(Math.random()*7)+'s';p.style.animationDuration=(6+Math.random()*5)+'s';document.getElementById('welcome').appendChild(p)}
+<body>
+
+<!-- WELCOME -->
+
+<div id="welcome">
+  <div class="welcome-card">
+    <div class="kicker">A Celebration of Love</div>
+
+    <div class="names">
+      Vijay <i>&</i><br>Kajal
+    </div>
+
+    <div class="introline">
+      ENGAGEMENT • OUR BEAUTIFUL BEGINNING
+    </div>
+
+    <div class="love">❦</div>
+
+    <div>Two hearts, one beautiful story</div>
+
+    <button id="openAlbum">OPEN OUR ALBUM</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+
+<header>
+  <div class="subtitle">A ROYAL ENGAGEMENT STORY</div>
+
+  <h1 class="brand">
+    Vijay <i>&</i> Kajal
+  </h1>
+
+  <div class="subtitle">
+    EIGHT PAGES • ONE BEAUTIFUL STORY
+  </div>
+</header>
+
+<!-- ALBUM -->
+
+<main>
+
+  <div class="stage">
+    <div class="book" id="book"></div>
+  </div>
+
+  <div class="nav">
+    <button id="previous">← PREVIOUS</button>
+
+    <div class="counter" id="counter">
+      PAGE 1 / 8
+    </div>
+
+    <button id="next">NEXT →</button>
+  </div>
+
+</main>
+
+<footer>
+  Made with Love for Vijay & Kajal ♡
+</footer>
+
+<script>
+
+const captions = [
+  "Our Beautiful Beginning",
+  "A Moment to Remember",
+  "The Ring of Forever",
+  "Together, Always",
+  "Family Blessings",
+  "Friends & Happiness",
+  "Little Moments, Big Memories",
+  "Forever Starts Here"
+];
+
+const book = document.getElementById("book");
+const counter = document.getElementById("counter");
+
+let current = 0;
+let turning = false;
+
+/* CREATE PAGE */
+
+function pageMarkup(n) {
+
+  return `
+    <img
+      class="photo"
+      src="images/photo-${n + 1}.jpg"
+      alt="Vijay and Kajal Photo ${n + 1}"
+    >
+
+    <div class="caption">
+      ${captions[n]}
+    </div>
+  `;
+}
+
+/* DISPLAY PAGE */
+
+function render() {
+
+  book.innerHTML = `
+    <div class="sheet">
+      <section class="half">
+        ${pageMarkup(current)}
+      </section>
+    </div>
+  `;
+
+  counter.textContent =
+    "PAGE " + (current + 1) + " / 8";
+
+  document.getElementById("previous").disabled =
+    current === 0;
+
+  document.getElementById("next").disabled =
+    current === 7;
+}
+
+/* 3D PAGE TURN */
+
+function turn(direction) {
+
+  if (turning) return;
+
+  const target = current + direction;
+
+  if (target < 0 || target > 7) return;
+
+  turning = true;
+
+  const sheet = book.querySelector(".sheet");
+
+  const animation = sheet.animate(
+
+    direction > 0
+      ? [
+          { transform: "rotateY(0deg)", opacity: 1 },
+          { transform: "rotateY(-90deg)", opacity: 0.2 },
+          { transform: "rotateY(-180deg)", opacity: 0 }
+        ]
+      : [
+          { transform: "rotateY(0deg)", opacity: 1 },
+          { transform: "rotateY(90deg)", opacity: 0.2 },
+          { transform: "rotateY(180deg)", opacity: 0 }
+        ],
+
+    {
+      duration: 450,
+      easing: "ease-in-out"
+    }
+
+  );
+
+  animation.onfinish = () => {
+
+    current = target;
+
+    render();
+
+    const newSheet = book.querySelector(".sheet");
+
+    newSheet.animate(
+      [
+        {
+          transform:
+            direction > 0
+              ? "rotateY(75deg)"
+              : "rotateY(-75deg)",
+          opacity: 0.2
+        },
+        {
+          transform: "rotateY(0deg)",
+          opacity: 1
+        }
+      ],
+      {
+        duration: 350,
+        easing: "ease-out"
+      }
+    );
+
+    turning = false;
+  };
+}
+
+/* BUTTON EVENTS */
+
+document
+  .getElementById("previous")
+  .addEventListener("click", () => turn(-1));
+
+document
+  .getElementById("next")
+  .addEventListener("click", () => turn(1));
+
+document
+  .getElementById("openAlbum")
+  .addEventListener("click", () => {
+
+    document
+      .getElementById("welcome")
+      .classList.add("hide");
+
+  });
+
+/* FLOWER ANIMATION */
+
+for (let i = 0; i < 15; i++) {
+
+  const petal = document.createElement("span");
+
+  petal.className = "petal";
+  petal.textContent = i % 2 ? "✿" : "❀";
+
+  petal.style.left = Math.random() * 100 + "%";
+
+  petal.style.animationDelay =
+    Math.random() * 7 + "s";
+
+  petal.style.animationDuration =
+    6 + Math.random() * 5 + "s";
+
+  document.getElementById("welcome")
+    .appendChild(petal);
+}
+
+/* START */
+
 render();
+
 </script>
-</body></html>
+
+</body>
+</html>
