@@ -351,27 +351,60 @@ header {
   z-index: 3;
   inset: 0;
   transform-style: preserve-3d;
-  will-change: transform;
+  transform-origin: left center;
+  will-change: transform, filter;
   pointer-events: none;
+  border-radius: 12px;
 }
 .flip-face {
   position: absolute;
   inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.flip-face.front {
+  transform: rotateY(0deg) translateZ(1px);
 }
 .flip-face.back {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(1px);
+}
+/* Fine gold page edge and moving light/shadow create the physical flipbook feel. */
+.flip-sheet:before {
+  content: "";
+  position: absolute;
+  z-index: 6;
+  top: 2px;
+  bottom: 2px;
+  right: -3px;
+  width: 6px;
+  border-radius: 0 5px 5px 0;
+  background: linear-gradient(90deg,#6f5120,#f4df9d 42%,#9a712d);
+  box-shadow: 2px 1px 5px #0009;
+  backface-visibility: hidden;
+  pointer-events: none;
 }
 .flip-sheet:after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 5;
+  z-index: 7;
   pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(90deg, #0009 0%, #0002 18%, transparent 48%, #0003 100%);
+  opacity: .0;
+  background: linear-gradient(100deg,
+    #000b 0%, #0005 12%, #fff2 28%,
+    transparent 48%, #0004 76%, #0009 100%);
   border-radius: 12px;
+  mix-blend-mode: soft-light;
+}
+.stage {
+  perspective: 2200px;
+  perspective-origin: 50% 48%;
+}
+.book {
+  transform-style: preserve-3d;
+  perspective: 2200px;
 }
 
 .half {
@@ -959,7 +992,7 @@ function render() {
 
 /* REALISTIC 3D ALBUM PAGE FLIP */
 
-function turn(direction) {
+async function turn(direction) {
 
   if (turning) return;
 
@@ -967,6 +1000,21 @@ function turn(direction) {
   if (target < 0 || target > 7) return;
 
   turning = true;
+
+  // Preload the incoming photograph so the turning sheet never reveals a blank image.
+  const incoming = new Image();
+  incoming.src = "images/photo-" + (target + 1) + ".jpg";
+  try {
+    if (incoming.decode) await incoming.decode();
+    else if (!incoming.complete) {
+      await new Promise(resolve => {
+        incoming.onload = resolve;
+        incoming.onerror = resolve;
+      });
+    }
+  } catch (error) {
+    // Continue the page turn even if a photo cannot be decoded.
+  }
 
   const oldPage = pageMarkup(current);
   const newPage = pageMarkup(target);
@@ -994,13 +1042,14 @@ function turn(direction) {
 
   const flip = flipSheet.animate(
     [
-      { transform: "rotateY(0deg)", filter: "brightness(1)" },
-      { transform: direction > 0 ? "rotateY(-82deg)" : "rotateY(82deg)", filter: "brightness(.78)" },
-      { transform: direction > 0 ? "rotateY(-150deg)" : "rotateY(150deg)", filter: "brightness(.9)" },
-      { transform: direction > 0 ? "rotateY(-180deg)" : "rotateY(180deg)", filter: "brightness(1)" }
+      { transform: "rotateY(0deg) translateZ(0)", filter: "brightness(1)" },
+      { transform: direction > 0 ? "rotateY(-32deg) translateZ(8px)" : "rotateY(32deg) translateZ(8px)", filter: "brightness(.88)" },
+      { transform: direction > 0 ? "rotateY(-112deg) translateZ(5px)" : "rotateY(112deg) translateZ(5px)", filter: "brightness(.72)" },
+      { transform: direction > 0 ? "rotateY(-160deg) translateZ(2px)" : "rotateY(160deg) translateZ(2px)", filter: "brightness(.86)" },
+      { transform: direction > 0 ? "rotateY(-180deg) translateZ(0)" : "rotateY(180deg) translateZ(0)", filter: "brightness(1)" }
     ],
     {
-      duration: 1050,
+      duration: 1250,
       easing: "cubic-bezier(.22,.68,.18,1)",
       fill: "forwards"
     }
@@ -1013,7 +1062,7 @@ function turn(direction) {
       { opacity: .18, offset: .78 },
       { opacity: 0 }
     ],
-    { duration: 1050, easing: "ease-in-out" }
+    { duration: 1250, easing: "ease-in-out" }
   );
 
   flip.onfinish = () => {
