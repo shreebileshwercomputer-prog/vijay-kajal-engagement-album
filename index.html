@@ -330,6 +330,12 @@ header {
   margin: auto;
   transform-style: preserve-3d;
   filter: drop-shadow(0 20px 25px #54283b35);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.book .photo {
+  -webkit-user-drag: none;
 }
 
 .sheet {
@@ -689,6 +695,41 @@ document
 document
   .getElementById("next")
   .addEventListener("click", () => turn(1));
+
+/* TOUCH SWIPE: LEFT = NEXT, RIGHT = PREVIOUS */
+
+let swipeStartX = 0;
+let swipeStartY = 0;
+
+book.addEventListener("touchstart", (event) => {
+  if (event.touches.length !== 1) return;
+  swipeStartX = event.touches[0].clientX;
+  swipeStartY = event.touches[0].clientY;
+}, { passive: true });
+
+book.addEventListener("touchend", (event) => {
+  if (!swipeStartX && !swipeStartY) return;
+  const touch = event.changedTouches[0];
+  const deltaX = touch.clientX - swipeStartX;
+  const deltaY = touch.clientY - swipeStartY;
+
+  swipeStartX = 0;
+  swipeStartY = 0;
+
+  // Ignore vertical scrolling and short taps.
+  if (Math.abs(deltaX) < 45 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
+
+  if (deltaX < 0) {
+    turn(1);
+  } else {
+    turn(-1);
+  }
+}, { passive: true });
+
+book.addEventListener("touchcancel", () => {
+  swipeStartX = 0;
+  swipeStartY = 0;
+}, { passive: true });
 
 document
   .getElementById("openAlbum")
