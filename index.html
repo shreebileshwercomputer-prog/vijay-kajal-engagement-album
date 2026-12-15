@@ -341,9 +341,37 @@ header {
 .sheet {
   position: relative;
   width: 100%;
+}
+.page-underlay {
+  position: relative;
+  z-index: 1;
+}
+.flip-sheet {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
   transform-style: preserve-3d;
-  transform-origin: left center;
+  will-change: transform;
+  pointer-events: none;
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
   backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-face.back {
+  transform: rotateY(180deg);
+}
+.flip-sheet:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, #0009 0%, #0002 18%, transparent 48%, #0003 100%);
+  border-radius: 12px;
 }
 
 .half {
@@ -682,7 +710,7 @@ function render() {
 
   book.innerHTML = `
     <div class="sheet">
-      <section class="half">
+      <section class="half page-underlay">
         ${pageMarkup(current)}
       </section>
     </div>
@@ -698,70 +726,74 @@ function render() {
     current === 7;
 }
 
-/* 3D PAGE TURN */
+/* REALISTIC 3D ALBUM PAGE FLIP */
 
 function turn(direction) {
 
   if (turning) return;
 
   const target = current + direction;
-
   if (target < 0 || target > 7) return;
 
   turning = true;
 
-  const sheet = book.querySelector(".sheet");
+  const oldPage = pageMarkup(current);
+  const newPage = pageMarkup(target);
 
-  const animation = sheet.animate(
+  // The next page sits underneath while the current sheet turns.
+  book.innerHTML = `
+    <div class="sheet">
+      <section class="half page-underlay">
+        ${newPage}
+      </section>
+      <div class="flip-sheet">
+        <section class="half flip-face front">
+          ${oldPage}
+        </section>
+        <section class="half flip-face back">
+          ${newPage}
+        </section>
+      </div>
+    </div>
+  `;
 
-    direction > 0
-      ? [
-          { transform: "rotateY(0deg)", opacity: 1 },
-          { transform: "rotateY(-90deg)", opacity: 0.2 },
-          { transform: "rotateY(-180deg)", opacity: 0 }
-        ]
-      : [
-          { transform: "rotateY(0deg)", opacity: 1 },
-          { transform: "rotateY(90deg)", opacity: 0.2 },
-          { transform: "rotateY(180deg)", opacity: 0 }
-        ],
+  const flipSheet = book.querySelector(".flip-sheet");
+  const hinge = direction > 0 ? "left center" : "right center";
+  flipSheet.style.transformOrigin = hinge;
 
+  const flip = flipSheet.animate(
+    [
+      { transform: "rotateY(0deg)", filter: "brightness(1)" },
+      { transform: direction > 0 ? "rotateY(-82deg)" : "rotateY(82deg)", filter: "brightness(.78)" },
+      { transform: direction > 0 ? "rotateY(-150deg)" : "rotateY(150deg)", filter: "brightness(.9)" },
+      { transform: direction > 0 ? "rotateY(-180deg)" : "rotateY(180deg)", filter: "brightness(1)" }
+    ],
     {
-      duration: 450,
-      easing: "ease-in-out"
+      duration: 1050,
+      easing: "cubic-bezier(.22,.68,.18,1)",
+      fill: "forwards"
     }
-
   );
 
-  animation.onfinish = () => {
+  const shade = flipSheet.animate(
+    [
+      { opacity: 0 },
+      { opacity: .42, offset: .42 },
+      { opacity: .18, offset: .78 },
+      { opacity: 0 }
+    ],
+    { duration: 1050, easing: "ease-in-out" }
+  );
 
+  flip.onfinish = () => {
     current = target;
-
     render();
-
-    const newSheet = book.querySelector(".sheet");
-
-    newSheet.animate(
-      [
-        {
-          transform:
-            direction > 0
-              ? "rotateY(75deg)"
-              : "rotateY(-75deg)",
-          opacity: 0.2
-        },
-        {
-          transform: "rotateY(0deg)",
-          opacity: 1
-        }
-      ],
-      {
-        duration: 350,
-        easing: "ease-out"
-      }
-    );
-
     turning = false;
+  };
+
+  flip.oncancel = () => {
+    turning = false;
+    render();
   };
 }
 
